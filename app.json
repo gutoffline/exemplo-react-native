@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Botão Vermelho",
+    "slug": "red-button-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#1a1a1a"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.example.redbuttonapp",
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1a1a"
+      }
+    }
+  }
+}

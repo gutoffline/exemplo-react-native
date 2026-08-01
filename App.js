@@ -1,15 +1,33 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleSheet, View, Pressable, Text, StatusBar } from 'react-native';
-import { useAudioPlayer } from 'expo-audio';
+import { Audio } from 'expo-av';
 
-const audioSource = require('../../assets/sounds/beep.mp3');
+export default function App() {
+  const soundRef = useRef(null);
 
-export default function Index() {
-  const player = useAudioPlayer(audioSource);
+  useEffect(() => {
+    // Libera o som da memória quando o app fechar
+    return () => {
+      if (soundRef.current) {
+        soundRef.current.unloadAsync();
+      }
+    };
+  }, []);
 
-  function tocarSom() {
-    player.seekTo(0);
-    player.play();
+  async function tocarSom() {
+    try {
+      // Se já existir um som carregado, descarrega antes de tocar de novo
+      if (soundRef.current) {
+        await soundRef.current.unloadAsync();
+      }
+      const { sound } = await Audio.Sound.createAsync(
+        require('./assets/beep.wav')
+      );
+      soundRef.current = sound;
+      await sound.playAsync();
+    } catch (erro) {
+      console.log('Erro ao tocar o som:', erro);
+    }
   }
 
   return (
@@ -43,6 +61,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 6,
   },
   botaoPressionado: {
     backgroundColor: '#a80500',
